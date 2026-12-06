@@ -59,6 +59,10 @@ export const STREET_HOTSPOTS = [
   { id: 'tea', label: 'Pak Darno', verb: 'Talk to', x: 55, y: 138, w: 285, h: 200, walkX: 300 },
   { id: 'workshop', label: 'the lantern workshop', verb: 'Enter', x: 1072, y: 158, w: 165, h: 180, walkX: 1120 },
   { id: 'cart', label: 'the batik stall', verb: 'Look behind', x: 400, y: 250, w: 150, h: 92, walkX: 470 },
+  // Flavour examines: pure dialogue, no flags — the market answers back.
+  { id: 'batik', label: 'the folded batik', verb: 'Examine', x: 404, y: 196, w: 146, h: 54, walkX: 470 },
+  { id: 'sate', label: 'the sate cart', verb: 'Examine', x: 578, y: 212, w: 118, h: 50, walkX: 637 },
+  { id: 'gamelan', label: 'the gamelan', verb: 'Listen to', x: 966, y: 260, w: 94, h: 72, walkX: 1013 },
 ];
 
 /** Hotspots of the workshop interior. */

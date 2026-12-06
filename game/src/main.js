@@ -23,6 +23,8 @@ const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() 
 const canvas = document.getElementById('game');
 const status = document.getElementById('status');
 const world = createWorld();
+// Test hook: the live playtest reads state through window.__world.
+window.__world = world;
 const audio = createAudio();
 const renderer = createRenderer(canvas, seed);
 

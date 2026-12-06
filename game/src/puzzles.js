@@ -45,6 +45,13 @@ export function interactHotspot(state, id) {
         return { lines: [LINES.catFound, LINES.catFoundDarno], sound: 'meow', effect: null };
       }
       return { lines: [LINES.catNotKnown], sound: null, effect: null };
+    // Flavour examines: dialogue only, no flags, no satchel change.
+    case 'batik':
+      return { lines: [LINES.batik], sound: null, effect: null };
+    case 'sate':
+      return { lines: [LINES.sate], sound: null, effect: null };
+    case 'gamelan':
+      return { lines: [LINES.gamelan], sound: null, effect: null };
     case 'mat':
       if (!flags.keyFound) {
         flags.keyFound = true;

@@ -57,7 +57,7 @@ function stagePuzzle(world) {
   state.flags.chestOpen = true;
   state.flags.oilGot = true;
   state.inventory = ['oil'];
-  state.sari.x = 790;
+  state.sari.x = 600;
   state.sari.dir = 1;
   state.shotHighlight = 'chest';
   world.say([LINES.chestOpen]);

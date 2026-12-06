@@ -457,11 +457,13 @@ function drawWorkshopFront(ctx) {
   drawLanternShape(ctx, 1218, 210, 18, 24, '#1f7a72', true, 'rgba(245,185,66,0.5)');
 }
 
-/** Sari: a young lantern seller, readable by her red selendang and dark bun. */
-export function drawSari(ctx, x, y, dir, phase, walking) {
+/** Sari: a young lantern seller, readable by her red selendang and dark bun.
+ * Drawn at 1.4x so her silhouette — selendang, bun, batik skirt — still reads
+ * when the frame is shrunk to a thumbnail. */
+export function drawSari(ctx, x, y, dir, phase, walking, scale = 1.4) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(dir, 1);
+  ctx.scale(dir * scale, scale);
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ellipse(ctx, 0, 0, 22, 5);
   const swing = walking ? Math.sin(phase) * 7 : 0;
@@ -668,6 +670,64 @@ function drawWorkshopInterior(ctx, state, t) {
     ctx.stroke();
     drawLanternShape(ctx, h.x, 72, 44, 56, h.c, true, 'rgba(245,185,66,0.45)');
   }
+  // A half-finished lantern still on its string: bamboo ribs, paper half-glued.
+  ctx.strokeStyle = '#2c1a0c';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(640, 18);
+  ctx.lineTo(640, 40);
+  ctx.stroke();
+  ctx.strokeStyle = '#a9803e';
+  ctx.lineWidth = 2.5;
+  for (let i = -2; i <= 2; i += 1) {
+    ctx.beginPath();
+    ctx.ellipse(640, 68, 10 + Math.abs(i) * 5, 26, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(247,232,200,0.9)';
+  ctx.beginPath();
+  ctx.ellipse(640, 68, 10, 26, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Tools on the wall above the bench: a hammer, a saw, a coil of rattan.
+  ctx.strokeStyle = '#3a2412';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(320, 118);
+  ctx.lineTo(320, 152);
+  ctx.stroke();
+  ctx.fillStyle = '#5a5a6a';
+  ctx.fillRect(306, 112, 28, 10);
+  ctx.fillStyle = '#8a8a9a';
+  ctx.beginPath();
+  ctx.moveTo(360, 128);
+  ctx.lineTo(404, 128);
+  ctx.lineTo(404, 142);
+  ctx.lineTo(360, 142);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#5d3a1a';
+  ctx.fillRect(404, 124, 12, 20);
+  ctx.strokeStyle = '#a9803e';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(458, 132, 14, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(458, 132, 8, 0, Math.PI * 2);
+  ctx.stroke();
+  // A shelf of paint jars and a small lantern on the far wall.
+  ctx.fillStyle = PALETTE.wood;
+  ctx.fillRect(950, 108, 290, 8);
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.fillRect(962, 116, 8, 14);
+  ctx.fillRect(1220, 116, 8, 14);
+  ctx.fillStyle = '#2e86c1';
+  ellipse(ctx, 1020, 98, 10, 10);
+  ctx.fillStyle = '#c0392b';
+  ellipse(ctx, 1060, 98, 10, 10);
+  ctx.fillStyle = '#1f7a72';
+  ellipse(ctx, 1100, 98, 10, 10);
+  drawLanternShape(ctx, 1200, 88, 26, 32, '#e67e22', false, '');
   // The workbench: tools, paint pots, half-finished lanterns.
   ctx.fillStyle = PALETTE.wood;
   ctx.fillRect(285, 286, 225, 12);
@@ -684,6 +744,20 @@ function drawWorkshopInterior(ctx, state, t) {
   ellipse(ctx, 480, 276, 8, 7);
   ctx.fillStyle = '#1f7a72';
   ellipse(ctx, 320, 276, 8, 7);
+  // A paint pot with a brush in it, on the bench.
+  ctx.fillStyle = '#8e44ad';
+  roundRect(ctx, 362, 268, 18, 18, 3);
+  ctx.fill();
+  ctx.fillStyle = '#c39bd3';
+  ctx.fillRect(364, 270, 14, 4);
+  ctx.strokeStyle = '#d8c49a';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(371, 270);
+  ctx.lineTo(384, 244);
+  ctx.stroke();
+  ctx.fillStyle = '#5d3a1a';
+  ctx.fillRect(382, 238, 6, 9);
   // The chest: brass bands, and an open lid when the key has turned.
   ctx.fillStyle = '#5d3a1a';
   roundRect(ctx, 685, 236, 215, 100, 10);
@@ -696,26 +770,46 @@ function drawWorkshopInterior(ctx, state, t) {
   ctx.fillRect(855, 236, 10, 100);
   ctx.fillRect(780, 236, 16, 22);
   if (state.flags.chestOpen) {
-    // The lid, swung up on its back hinge: it stands as a panel behind the chest
-    // (its height is the chest's depth, not its width), and the oil tin waits
-    // inside, clear of where Sari stands.
-    ctx.save();
-    ctx.translate(792, 236);
-    ctx.rotate(-0.08);
-    ctx.fillStyle = '#7a4a22';
-    roundRect(ctx, -108, -72, 215, 66, 8);
+    // The chest stands open: a dark hollow inside, the lid swung straight up
+    // behind it (its inside face, pale wood, rimmed, brass-banded — not a
+    // tilted board), clear brass hinges on the back joint, and the oil tin
+    // sitting in the hollow where Sari never covers it.
+    ctx.fillStyle = '#160d05';
+    roundRect(ctx, 693, 240, 199, 28, 6);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(245,185,66,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#8a5a30';
+    roundRect(ctx, 684, 164, 216, 72, 8);
+    ctx.fill();
+    ctx.strokeStyle = '#5d3a1a';
+    ctx.lineWidth = 2;
+    ctx.stroke();
     ctx.fillStyle = '#b08d3e';
-    ctx.fillRect(-72, -72, 8, 66);
-    ctx.fillRect(64, -72, 8, 66);
-    ctx.restore();
+    ctx.fillRect(720, 164, 8, 72);
+    ctx.fillRect(856, 164, 8, 72);
+    ctx.fillStyle = '#b08d3e';
+    ctx.fillRect(726, 230, 12, 12);
+    ctx.fillRect(850, 230, 12, 12);
+    ctx.fillStyle = '#2c1a0c';
+    ellipse(ctx, 732, 236, 2.5, 2.5);
+    ellipse(ctx, 856, 236, 2.5, 2.5);
     ctx.fillStyle = 'rgba(255,205,110,0.35)';
-    ellipse(ctx, 792, 250, 60, 10);
+    ellipse(ctx, 792, 252, 62, 10);
     ctx.fillStyle = '#c0392b';
-    roundRect(ctx, 830, 232, 28, 20, 4);
+    roundRect(ctx, 822, 224, 36, 28, 4);
     ctx.fill();
+    ctx.fillStyle = '#8e2418';
+    ctx.fillRect(822, 224, 36, 6);
     ctx.fillStyle = '#f5b942';
-    ctx.fillRect(836, 240, 16, 5);
+    ctx.fillRect(830, 234, 20, 7);
+    ctx.strokeStyle = '#8e2418';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(858, 230);
+    ctx.lineTo(866, 222);
+    ctx.stroke();
   } else {
     ctx.fillStyle = '#2c1a0c';
     ctx.beginPath();

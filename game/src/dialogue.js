@@ -67,6 +67,18 @@ export const LINES = {
     speaker: 'Sari',
     text: 'Folded batik, indigo and gold. Something rustles behind the cloth — probably a rat.',
   },
+  batik: {
+    speaker: 'Sari',
+    text: 'Indigo and gold, folded in neat stacks. Every pattern tells a village story — the red one is from Solo, Pak Darno says.',
+  },
+  sate: {
+    speaker: 'Sari',
+    text: 'The sate hisses over the coals — peanut sauce, smoke, and chatter. That smell is Pasar Senja itself.',
+  },
+  gamelan: {
+    speaker: 'Sari',
+    text: 'Bronze kettles catching the dusk. The gamelan waits for hands to wake it — tonight it will play for the lantern.',
+  },
   oilUsed: {
     speaker: 'Sari',
     text: 'You tip the oil into the lantern’s belly. It drinks it down, ready for a spark.',
